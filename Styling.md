@@ -12,3 +12,6 @@ Prefer,
 ```js
 <h1 className="text-center text-primary">Sample Components</h1>
 ```
+
+## DaisyUI Components
+For example, when you create an input, use the input component from [DaisyUI](https://daisyui.com/components/input/).
