@@ -1,4 +1,6 @@
-# DaisyUI Colours
+# Styling
+
+## DaisyUI Colours
 Don't create your own colours. Having 6 different shades of blue across the system causes inconsistency and confusion. Use the colours from our DaisyUI theme.
 
 For example, in this case,
