@@ -69,6 +69,8 @@ $$;
 ```
 Here, we are passing down a `userId` of type `uuid` as an argument. The function will check if the user is an admin (The implementation is not important). The function returns true if the passed in `userId` is a an admin.
 
+Notice, `is_sysadmin.userid`, here, we are referencing the parameter `userid` from the function, `is_sysadmin`.
+
 So in the policy, we can do something like:
 ```sql
 create policy "Admin users can create companies"
