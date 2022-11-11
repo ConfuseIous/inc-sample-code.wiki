@@ -21,10 +21,31 @@ Sometimes, you might need to apply a different style based on a condition. Inste
 
 First, import it.
 
-```import cx from 'classnames'```
+```js
+import cx from 'classnames'
+```
 
 To use Classnames, you pass it into the className property of the element, like in the example below.
 
-```<h1 className={cx('mt-5', error ? 'text-error' : 'text-success')}>Hello!</h1>```
+```js
+<h1 className={cx('mt-5', error ? 'text-error' : 'text-success')}>Hello!</h1>
+```
 
 In this example, we use a ternary operator to change the colour of the ```h1``` component to ```text-error``` if ```error``` is true, and ```text-success``` otherwise. ```mt-5``` is applied regardless of the error.
+
+It is also possible to use the component's properties to directly pass in utility classes to the ```cx()``` function, as shown below.
+
+```js
+export default function exampleComponent({ className }) {
+  ...
+    <h2 className={cx(className, 'mx-auto')}></h2>
+  ...
+}
+```
+
+When using Classnames, do take note of the following conventions:
+* If your component only accepts one property to pass to the ```cx()``` function, set the property name to ```className```
+* Add the optional/conditional styles before your element's mandatory styles, for example:
+```js
+<h3 className={cx(className, success ? 'text-success' : 'text-error', 'mx-auto')}></h2>
+```
