@@ -137,3 +137,51 @@ AS $$
     ) = 1
 $$;
 ```
+
+### handle_new_user_func()
+User creation trigger.
+
+```sql
+create or replace function public.handle_new_user_func()
+returns trigger
+language plpgsql
+security definer set search_path = public
+as $$
+DECLARE 
+  initial_data jsonb;
+  fullname varchar;
+  companyid int;
+  invite_token text;
+begin
+
+  -- Deduce initial data.
+  initial_data := NEW.raw_user_meta_data->>'initial_data';
+  if initial_data is NULL THEN
+    RAISE EXCEPTION 'User record of id, %, failed to insert as "auth.users.raw_user_meta_data.initial_data" is missing.', NEW.id; 
+  end if;
+
+  -- Type checks
+  RAISE WARNING 'Data %', initial_data;
+
+  companyid := (initial_data->>'companyid')::int;
+
+  fullname := initial_data->>'fullname';
+  if fullname is NULL then
+    RAISE EXCEPTION 'User record of id, %, failed to insert as "auth.users.raw_user_meta_data.initial_data" has missing fields or invalid field types. "initial_data" must match the schema, { fullname: varchar, companyid: int }', NEW.id; 
+  end if;
+
+  -- Insert new user to ums.users
+  INSERT INTO public.users(id, email, phone, fullname, companyid)
+         VALUES (NEW.id, NEW.email, NEW.phone, fullname, companyid);
+
+  -- If this was created on behalf of an invite, remove the associated invite.
+  invite_token := NEW.raw_user_meta_data->>'invite_token';
+  if invite_token is not NULL then
+    DELETE FROM invite
+           WHERE token = invite_token;
+  end if;
+  
+  RETURN NEW;
+end;
+$$;
+```
